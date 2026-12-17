@@ -17,6 +17,7 @@ if [ "$port" -lt 1 ] || [ "$port" -gt 65535 ]; then
     exit 1
 fi
 
-if snapctl services "$SNAP_INSTANCE_NAME.daemon" | awk 'NR > 1 {print $3}' | grep -qx active; then
+if snapctl services "$SNAP_INSTANCE_NAME.daemon" |
+    awk '$2 == "enabled" || $3 == "active" { restart = 1 } END { exit !restart }'; then
     snapctl restart "$SNAP_INSTANCE_NAME.daemon"
 fi
