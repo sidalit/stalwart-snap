@@ -5,15 +5,20 @@ title: Stalwart
 icon: snap/gui/stalwart.png
 summary: Mail and collaboration server with an integrated administration UI
 description: |
-  Stalwart Community Edition provides SMTP, IMAP, JMAP, POP3, ManageSieve,
-  CalDAV, CardDAV and WebDAV, with spam filtering, DKIM and native TLS.
-  The server is built from source. Its official web administration interface
-  is downloaded from upstream on first start.
+  Stalwart Community Edition is a mail and collaboration server. It provides
+  SMTP, IMAP, JMAP, POP3, ManageSieve, CalDAV, CardDAV and WebDAV, with spam
+  filtering, DKIM and native TLS.
+
+  **Requirements**
+
+  The web administration interface is downloaded from the internet on first
+  start. Receiving public mail needs a domain, DNS records and reachable
+  ports.
 
   **Getting started**
 
-  Open http://127.0.0.1:8080/admin and sign in as admin. Read the temporary
-  bootstrap password with:
+  The service starts after installation. Open `http://127.0.0.1:8080/admin`
+  and sign in as admin with the temporary password:
 
      sudo cat /var/snap/stalwart/common/credentials/bootstrap-password
 
@@ -22,9 +27,16 @@ description: |
 
      sudo snap restart stalwart.daemon
 
-  After this restart, the normal mail and HTTPS listeners accept network
-  connections. Configure domains, accounts, DNS and TLS in the web interface.
-  Configuration and local mail data persist in /var/snap/stalwart/common.
+  After this restart, the mail and HTTPS listeners accept network connections.
+
+  **Settings**
+
+  Configure domains, accounts, DNS and TLS in the web interface. Configuration
+  and mail data are stored in /var/snap/stalwart/common.
+
+  **Access**
+
+  Stalwart needs no extra connection. It cannot read your home directory.
 license: AGPL-3.0-only
 grade: stable
 confinement: strict
